@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Receipt 🧾</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fffdf6;--ink:#2b2b2b;--red:#d6264f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;background:radial-gradient(circle at 50% 0%,#3b3f8f,#1a1b4b 60%,#0a0b24) fixed,radial-gradient(rgba(255,255,255,.14) 1.5px,transparent 1.5px) 0 0/30px 30px;font-family:'Special Elite','Courier New',monospace,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji';color:var(--ink);display:flex;flex-direction:column;align-items:center;padding:28px 14px 80px}
+.top{color:#ffd6e2;font-size:.85rem;margin-bottom:12px;text-align:center}
+.slot{width:min(330px,94vw);height:16px;background:#0a0b24;border-radius:8px;box-shadow:inset 0 3px 6px #000}
+.wrap{width:min(310px,90vw);margin-top:-6px;position:relative}
+.paper{background:var(--paper);padding:22px 20px 10px;font-size:.9rem;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,.4);min-height:20px}
+.tear{height:12px;background:linear-gradient(-45deg,transparent 8px,var(--paper) 0),linear-gradient(45deg,transparent 8px,var(--paper) 0);background-size:16px 16px;background-position:left bottom;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+.ln{display:flex;justify-content:space-between;gap:8px;animation:p .35s}
+@keyframes p{from{opacity:0;transform:translateY(-8px)}}
+.c{text-align:center}.b{font-weight:700;font-size:1.05rem}
+.dash{border-top:2px dashed #bbb;margin:8px 0}
+.bar{height:46px;margin:12px 10px 4px;background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 4px,#222 4px 5px,transparent 5px 9px,#222 9px 12px,transparent 12px 14px)}
+.stamp{position:absolute;left:50%;top:46%;border:5px solid var(--red);color:var(--red);font-size:2rem;font-weight:700;padding:6px 14px;border-radius:8px;letter-spacing:3px;opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(3);pointer-events:none;white-space:nowrap;background:rgba(255,253,246,.7)}
+.stamp.on{opacity:1;transform:translate(-50%,-50%) rotate(-14deg) scale(1);transition:all .35s cubic-bezier(.3,1.6,.5,1)}
+.btns{display:none;gap:12px;margin-top:26px;flex-wrap:wrap;justify-content:center}
+.btns.on{display:flex;animation:p .5s}
+button{font:inherit;font-size:1rem;border:0;border-radius:6px;padding:12px 18px;cursor:pointer;background:#ffd6e2;color:#5a1638;box-shadow:0 3px 0 #c98aa3}
+button.y{background:var(--red);color:#fff;box-shadow:0 3px 0 #8e1633}
+button:active{transform:translateY(2px);box-shadow:none}
+.h{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;position:fixed;top:-30px;pointer-events:none;animation:f linear forwards;z-index:9}
+@keyframes f{to{transform:translateY(115vh) rotate(60deg)}}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.bgh{position:fixed;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;bottom:-40px;z-index:-1;pointer-events:none;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) translateX(40px) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="top">printing your receipt…</div>
+<div class="slot"></div>
+<div class="wrap">
+  <div class="paper" id="paper"></div>
+  <div class="tear"></div>
+  <div class="stamp" id="stamp">FORGIVEN ❤️</div>
+</div>
+<div class="btns" id="btns">
+  <button class="y" id="yes">Accept apology 💗</button>
+  <button id="no">Not yet…</button>
+</div>
+<div class="top" id="msg" style="margin-top:20px;color:#ffd6df"></div>
+
+<script>
+var d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+var L=[
+ ['c b','THE APOLOGY CO.'],['c','"Sorry, but make it sincere"'],['dash',''],
+ ['','Date: '+d],['','Customer: MY FAVOURITE PERSON'],['','Order #: 0001-ILY'],['dash',''],
+ ['','1x Sincere apology|∞'],['','1x "I didn’t mean it"|100%'],['','2x Biggest hug|FREE'],['','1x Unlimited kisses|FREE'],['','1x Promise to listen|ALWAYS'],['','1x Me, missing you|MUCH'],['','1x Hardcore sex|TOMORROW'],['c','(after your event 😘)'],['dash',''],
+ ['','Subtotal|ALL MY LOVE'],['','Tax|0 (love is tax free)'],['dash',''],
+ ['b','TOTAL DUE: YOUR FORGIVENESS|❤️'],['dash',''],
+ ['','Paid with: my whole heart'],['dash',''],['c b','Please talk to me. I’ll find where I went wrong and make it right. 🥺'],['dash',''],['c','Thank you for your patience.'],['c','No returns. No refunds.'],['c','Only love, always. 💗'],['bar','']
+];
+var p=document.getElementById('paper'),i=0;
+function add(){
+ if(i>=L.length){document.getElementById('btns').classList.add('on');document.querySelector('.top').textContent='your receipt is ready';return}
+ var t=L[i++],e=document.createElement('div');
+ if(t[0]=='dash')e.className='dash';
+ else if(t[0]=='bar')e.className='bar';
+ else{e.className='ln '+t[0];var s=t[1].split('|');
+  if(s.length>1){e.innerHTML='<span>'+s[0]+'</span><span>'+s[1]+'</span>'}else{e.textContent=s[0];if(t[0].indexOf('c')>-1)e.style.justifyContent='center'}}
+ p.appendChild(e);e.scrollIntoView({block:'end'});setTimeout(add,i<4?500:380)}
+setTimeout(add,700);
+function hearts(n){for(var k=0;k<n;k++)setTimeout(function(){var h=heart();h.className='h';h.style.left=Math.random()*100+'%';h.style.fontSize=(16+Math.random()*24)+'px';h.style.animationDuration=(2.5+Math.random()*3)+'s';document.body.appendChild(h);setTimeout(function(){h.remove()},6000)},k*50)}
+function heart(){var c=[['#ff9ab8','#e0245e'],['#ff7a9f','#b3123f'],['#ffc0d0','#f0457a']][Math.floor(Math.random()*3)];var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 29"><defs><radialGradient id="g" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></radialGradient></defs><path d="M16 28C4 19 1 13 1 8.5 1 4 4.5 1 8.5 1c3 0 6 1.8 7.5 5C17.5 2.8 20.5 1 23.5 1 27.5 1 31 4 31 8.5 31 13 28 19 16 28Z" fill="url(#g)"/><ellipse cx="9" cy="8" rx="3.5" ry="2.2" fill="#fff" opacity=".55" transform="rotate(-30 9 8)"/></svg>';var i=new Image();i.src='data:image/svg+xml,'+encodeURIComponent(s);i.style.width=(14+Math.random()*22)+'px';return i}
+// animated background
+var cv=document.getElementById('sky'),cx=cv.getContext('2d'),CW,CH,ST=[],SH=[];
+function rz(){CW=cv.width=innerWidth;CH=cv.height=innerHeight}rz();addEventListener('resize',rz);
+for(var q=0;q<110;q++)ST.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,p:Math.random()*6,s:.0006+Math.random()*.0012});
+(function fr(t){cx.clearRect(0,0,CW,CH);
+ ST.forEach(function(s){s.y-=s.s*.15;if(s.y<0)s.y=1;cx.globalAlpha=.35+.65*Math.abs(Math.sin(t/800+s.p));cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x*CW,s.y*CH,s.r,0,7);cx.fill()});
+ if(Math.random()<.012)SH.push({x:Math.random()*CW+100,y:Math.random()*CH*.4,l:1});
+ SH=SH.filter(function(m){return m.l>0});
+ SH.forEach(function(m){m.x-=9;m.y+=5;m.l-=.016;cx.globalAlpha=m.l;cx.strokeStyle='#ffd6e2';cx.lineWidth=2;cx.beginPath();cx.moveTo(m.x,m.y);cx.lineTo(m.x+70,m.y-39);cx.stroke()});
+ requestAnimationFrame(fr)})(0);
+setInterval(function(){var h=heart();h.className='bgh';h.style.left=Math.random()*100+'%';h.style.fontSize=(14+Math.random()*22)+'px';h.style.opacity=.35+Math.random()*.4;h.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(h);setTimeout(function(){h.remove()},13500)},700);
+var msgs=['Refund unavailable. Sorry is non-returnable 💗','Still sorry. Still loving you. 🥺','Take your time. I’m not going anywhere. 🤍'],mi=0;
+document.getElementById('yes').onclick=function(){document.getElementById('stamp').classList.add('on');document.getElementById('btns').style.display='none';document.getElementById('msg').textContent='Thank you, my love. I’ll make it up to you. 💗';hearts(70)};
+document.getElementById('no').onclick=function(){document.getElementById('msg').textContent=msgs[mi++%msgs.length]};
+</script>
+</body>
+</html>
